@@ -6,7 +6,14 @@ from pathlib import Path
 HW3 = Path(__file__).resolve().parent.parent / "hw3"
 sys.path.insert(0, str(HW3))
 from semantic import analyze_text
-from ir import Generator, build_cfg, optimize, interference
+from ir import Generator, Instruction, build_cfg, optimize, interference
+
+
+def render_instruction(item):
+    """Render either an IR Instruction or its JSON representation as text."""
+    if isinstance(item, dict):
+        return str(Instruction(op=item["op"], args=item.get("args", []), dest=item.get("dest")))
+    return str(item)
 
 def main():
     p=argparse.ArgumentParser(description="Funny HW4: IR, CFG and local optimization")
@@ -34,7 +41,10 @@ def main():
     else:
         for f in functions:
             print(f"function {f['name']} — IR before optimization")
-            print("\n".join(f["ir_before"])); print("IR after optimization"); print("\n".join(f["ir_after"])); print("metrics:",json.dumps(f["metrics"],ensure_ascii=False))
+            print("\n".join(map(render_instruction, f["ir_before"])))
+            print("IR after optimization")
+            print("\n".join(map(render_instruction, f["ir_after"])))
+            print("metrics:",json.dumps(f["metrics"],ensure_ascii=False))
             if a.dot:
                 print("digraph CFG {")
                 for b in f["cfg"]:
