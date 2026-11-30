@@ -23,12 +23,12 @@ class CLITests(unittest.TestCase):
         self.assertEqual(result.stderr, '')
         self.assertEqual(len(result.stdout.splitlines()), 1)
 
-    def test_semantic_errors_return_json_and_nonzero(self):
+    def test_semantic_errors_return_nonzero_and_stderr(self):
         result = self.run_cli(str(ROOT / 'examples/errors.funny'))
         self.assertEqual(result.returncode, 1)
-        data = json.loads(result.stdout)
-        self.assertFalse(data['ok'])
-        self.assertGreaterEqual(len(data['errors']), 5)
+        # При ошибках JSON (дерево) не выводится в stdout
+        self.assertEqual(result.stdout, '')
+        # Ошибки идут в stderr
         self.assertIn('E_UNKNOWN_NAME', result.stderr)
         self.assertIn('2:9:', result.stderr)
 
@@ -48,10 +48,12 @@ class CLITests(unittest.TestCase):
         self.assertIn('Cannot read source', result.stderr)
         self.assertNotIn('Traceback', result.stderr)
 
-    def test_invalid_syntax_emits_json(self):
+    def test_invalid_syntax_emits_stderr(self):
         result = self.run_cli('-', source='function f() returns r: int { r = ; }')
         self.assertEqual(result.returncode, 1)
-        self.assertEqual(json.loads(result.stdout)['errors'][0]['phase'], 'parser')
+        # При синтаксической ошибке JSON не выводится, только текст ошибки
+        self.assertEqual(result.stdout, '')
+        self.assertIn('E_SYNTAX', result.stderr)
 
 
 if __name__ == '__main__':

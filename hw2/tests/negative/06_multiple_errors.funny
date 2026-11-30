@@ -1,0 +1,7 @@
+
+function f() returns r: int {
+    r = ;
+    x = 10;
+    y = ;
+    assert x > 0;
+}

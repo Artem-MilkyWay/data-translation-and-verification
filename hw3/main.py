@@ -28,20 +28,23 @@ def cmd_ast(path: Path, pretty: bool = True) -> int:
     text = sys.stdin.read() if str(path) == "-" else path.read_text(encoding="utf-8")
     result = analyze_text(text)
 
+    # Если есть ошибки — выводим ТОЛЬКО их и завершаем работу
     if result.errors:
         for e in result.errors:
             print(
                 f"{e.position.line}:{e.position.column}: {e.code}: {e.message}",
                 file=sys.stderr,
             )
+        return 1
 
+    # Если ошибок нет — выводим аннотированное дерево
     data = result.to_dict()
     if pretty:
         print(json.dumps(data, ensure_ascii=False, indent=2))
     else:
         print(json.dumps(data, ensure_ascii=False))
 
-    return 1 if result.errors else 0
+    return 0
 
 
 def main() -> int:

@@ -1,0 +1,9 @@
+ltl ack_has_request: [] ((! ((state==2))) || (pending))
+ltl idle_is_clear: [] ((! ((state==0))) || (! (pending)))
+ltl no_error: [] (! ((state==3)))
+ltl request_gets_ack: [] ((! ((state==1))) || (<> ((state==2))))
+ltl eventual_ack: <> ((state==2))
+  the model contains 5 never claims: eventual_ack, request_gets_ack, no_error, idle_is_clear, ack_has_request
+  only one claim is used in a verification run
+  choose which one with ./pan -a -N name (defaults to -N ack_has_request)
+  or use e.g.: spin -search -ltl ack_has_request request_response.pml

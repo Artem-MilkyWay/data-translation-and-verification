@@ -1,0 +1,11 @@
+HW5 Spin verification summary
+original ack_has_request      PASS
+original idle_is_clear        PASS
+original no_error             PASS
+original request_gets_ack     COUNTEREXAMPLE (1 errors)
+original eventual_ack         COUNTEREXAMPLE (1 errors)
+fixed    ack_has_request      PASS
+fixed    idle_is_clear        PASS
+fixed    no_error             PASS
+fixed    request_gets_ack     PASS
+fixed    eventual_ack         PASS
