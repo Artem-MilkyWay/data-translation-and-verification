@@ -1,0 +1,5 @@
+main() returns r:int {
+    a[0] = 10;
+    a[1] = 7;
+    r = a[a];
+}

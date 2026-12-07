@@ -222,6 +222,9 @@ class Parser:
 
     def parse_function(self) -> Function:
         self._expect("FUNCTION")
+        return self.parse_function_signature()
+
+    def parse_function_signature(self) -> Function:
         name_token = self._expect("IDENT")
 
         self._expect("LPAREN")

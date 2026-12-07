@@ -55,9 +55,10 @@ def _get_dfa():
     return _dfa
 
 
-def tokenize(text: str) -> List[Token]:
+def tokenize(text: str, *, dfa=None) -> List[Token]:
     """Tokenize source text. Raises LexerError on illegal characters."""
-    dfa = _get_dfa()
+    if dfa is None:
+        dfa = _get_dfa()
     raw = scan(dfa, text)
     tokens: List[Token] = []
     # scan() supplies original offsets, including skipped comments/whitespace.
